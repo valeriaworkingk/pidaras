@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Важливе питання 🍺</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      flex-direction: column;
+      text-align: center;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      margin: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    #no {
+      position: absolute;
+    }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 1s ease-out forwards;
+    }
+    @keyframes float {
+      0% {opacity: 1; transform: translateY(0);}
+      100% {opacity: 0; transform: translateY(-100px);}
+    }
+  </style>
+</head>
+<body>
+  <h1>Чи ти будеш зі мною ділити все життя пиво? 🍺</h1>
+  <button onclick="yesClick()">Так</button>
+  <button id="no">Ні</button>
+
+  <script>
+    const noBtn = document.getElementById('no');
+
+    function moveButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', moveButton);
+
+    function createHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤️';
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }
+
+    function yesClick() {
+      for(let i=0; i<20; i++) {
+        createHeart(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+      }
+
+      setTimeout(() => {
+        document.body.innerHTML = '<h1>Я в тобі не сумнівалась 😄🍺</h1>';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
